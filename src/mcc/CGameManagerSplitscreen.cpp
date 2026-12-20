@@ -133,22 +133,6 @@ static bool get_xbox_user_id_inner(CGameManager *self, __int64 *pId, wchar_t *pN
     return true;
 }
 
-    // MCC counts the local players it asks for here (all four slots in a Halo CE or Halo 2 hot-join mission)
-    if (index >= MCC::Splitscreen::HotJoinSlots(CGameManager::active_player_count())) {
-        *path = "beyond player_count";
-        return false;
-    }
-
-    *path = "alpha ring";
-    if (pId)
-        *pId = p_profile->id;
-
-    if (pName)
-        String::wstrcpy(pName, p_profile->name, size >> 1);
-
-    return true;
-}
-
 bool CGameManager::get_xbox_user_id(CGameManager *self, __int64 *pId, wchar_t *pName, int size, int index) {
     const char* path = "";
     bool result = get_xbox_user_id_inner(self, pId, pName, size, index, &path);
