@@ -102,11 +102,6 @@ static bool get_xbox_user_id_inner(CGameManager *self, __int64 *pId, wchar_t *pN
     auto p_setting = AlphaRing::Global::MCC::Splitscreen();
     auto p_profile = CGameManager::get_profile(index);
 
-    if (!p_setting->b_override) {
-        *path = "original";
-        return CGameManager::ppOriginal.get_xbox_user_id(self, pId, pName, size, index);
-    }
-
     if (!index) {
         *path = "original";
         bool ok = CGameManager::ppOriginal.get_xbox_user_id(self, pId, pName, size, index);
@@ -116,6 +111,27 @@ static bool get_xbox_user_id_inner(CGameManager *self, __int64 *pId, wchar_t *pN
         }
         return ok;
     }
+
+    if (!p_setting->b_override) {
+        *path = "original";
+        return CGameManager::ppOriginal.get_xbox_user_id(self, pId, pName, size, index);
+    }
+
+    // MCC counts the local players it asks for here (all four slots in a Halo CE or Halo 2 hot-join mission)
+    if (index >= MCC::Splitscreen::HotJoinSlots(CGameManager::active_player_count())) {
+        *path = "beyond player_count";
+        return false;
+    }
+
+    *path = "alpha ring";
+    if (pId)
+        *pId = p_profile->id;
+
+    if (pName)
+        String::wstrcpy(pName, p_profile->name, size >> 1);
+
+    return true;
+}
 
     // MCC counts the local players it asks for here (all four slots in a Halo CE or Halo 2 hot-join mission)
     if (index >= MCC::Splitscreen::HotJoinSlots(CGameManager::active_player_count())) {
