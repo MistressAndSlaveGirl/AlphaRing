@@ -1,0 +1,27 @@
+name: Build AlphaRing
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure CMake
+        run: cmake -B build -A x64
+
+      - name: Build WTSAPI32.dll
+        run: cmake --build build --config Release
+
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: WTSAPI32-dll
+          path: build/**/Release/WTSAPI32.dll
