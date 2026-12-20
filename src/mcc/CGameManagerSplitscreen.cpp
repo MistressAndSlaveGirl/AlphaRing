@@ -331,8 +331,6 @@ CGamepadMapping* CGameManager::retrive_gamepad_mapping(CGameManager *self, __int
 
     // Player 0's controller profile (Xbox menu button mapping) is not a splitscreen-only
     // feature and must apply in every game/mode, so it's kept independent of b_override.
-    if (!index)
-        return &get_profile(0)->mapping;
 
     if (!p_setting->b_override)
         return ppOriginal.retrive_gamepad_mapping(self, xid);
